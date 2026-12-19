@@ -1,0 +1,61 @@
+{
+  "scope": "Four synthetic 25 s variants reuse the same Mayday. Single CPU process, sequential channel decoding. Batch duration includes extraction and matching. No live or field accuracy claim.",
+  "platform": "win32 arm64",
+  "node": "v24.19.0",
+  "trials": [
+    {
+      "variant": "line",
+      "expected": "Engine 3",
+      "nearest": "Truck 4",
+      "proposed": [
+        "Engine 3"
+      ],
+      "wrong": 0,
+      "maydayHit": true,
+      "falseAlerts": 0,
+      "uncertain": 0,
+      "automaticConfirmations": 0,
+      "batchMs": 12738
+    },
+    {
+      "variant": "truck",
+      "expected": "Truck 4",
+      "nearest": "Truck 4",
+      "proposed": [
+        "Truck 4"
+      ],
+      "wrong": 0,
+      "maydayHit": true,
+      "falseAlerts": 0,
+      "uncertain": 0,
+      "automaticConfirmations": 0,
+      "batchMs": 5637
+    },
+    {
+      "variant": "bare",
+      "expected": null,
+      "nearest": "Truck 4",
+      "proposed": [],
+      "wrong": 0,
+      "maydayHit": true,
+      "falseAlerts": 0,
+      "uncertain": 2,
+      "automaticConfirmations": 0,
+      "batchMs": 4627
+    },
+    {
+      "variant": "dropout",
+      "expected": null,
+      "nearest": null,
+      "proposed": [],
+      "wrong": 0,
+      "maydayHit": true,
+      "falseAlerts": 0,
+      "uncertain": 0,
+      "automaticConfirmations": 0,
+      "batchMs": 5575
+    }
+  ],
+  "medianBatchMs": 5606,
+  "slowestBatchMs": 12738
+}

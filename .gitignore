@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.env*
+!.env.example
+public/voices/
+.DS_Store
+*.log
+
+.venv/
+.models/
+__pycache__/
+
+# Local handoff contains machine-specific notes
+/CONTINUATION.md

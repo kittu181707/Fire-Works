@@ -1,0 +1,104 @@
+[
+  {
+    "id": "arrive",
+    "start": 0.42,
+    "channel": "A",
+    "from": "Command",
+    "to": "All units",
+    "kind": "info",
+    "text": "All units, Command. Warehouse drill in progress."
+  },
+  {
+    "id": "search",
+    "start": 2.7,
+    "channel": "B",
+    "from": "Truck 4",
+    "to": "Command",
+    "kind": "info",
+    "text": "Truck four to Command. Starting search on the second floor."
+  },
+  {
+    "id": "water",
+    "start": 5.1,
+    "channel": "A",
+    "from": "Engine 3",
+    "to": "Command",
+    "kind": "request",
+    "text": "Engine three to Command. Requesting another line on the east side."
+  },
+  {
+    "id": "position",
+    "start": 7.9,
+    "channel": "B",
+    "from": "Rescue 1",
+    "to": "Command",
+    "kind": "info",
+    "text": "Rescue one, standing by at the south entrance."
+  },
+  {
+    "id": "entry",
+    "start": 10.4,
+    "channel": "A",
+    "from": "Engine 2",
+    "to": "Command",
+    "kind": "info",
+    "text": "Command, Engine two. Both crews are moving equipment to the loading dock."
+  },
+  {
+    "id": "distress",
+    "start": 11.6,
+    "channel": "B",
+    "from": "Truck 4",
+    "to": "Command",
+    "kind": "mayday",
+    "text": "Mayday, Mayday. Truck four. Trapped on the second floor."
+  },
+  {
+    "id": "line",
+    "start": 16.5,
+    "channel": "A",
+    "from": "Command",
+    "to": "Engine 3",
+    "kind": "ack",
+    "text": "Command copies Engine three. Your line is on the way.",
+    "branch": "line"
+  },
+  {
+    "id": "truck",
+    "start": 16.5,
+    "channel": "A",
+    "from": "Command",
+    "to": "Truck 4",
+    "kind": "ack",
+    "text": "Truck four, Command copies your Mayday. Second floor.",
+    "branch": "truck"
+  },
+  {
+    "id": "bare",
+    "start": 16.5,
+    "channel": "A",
+    "from": "Command",
+    "to": null,
+    "kind": "ack",
+    "text": "Copy.",
+    "branch": "bare"
+  },
+  {
+    "id": "crew",
+    "start": 19.9,
+    "channel": "B",
+    "from": "Rescue 1",
+    "to": "Command",
+    "kind": "info",
+    "text": "Rescue one, now at the loading dock."
+  },
+  {
+    "id": "update",
+    "start": 21.55,
+    "channel": "A",
+    "from": "Engine 2",
+    "to": "Command",
+    "kind": "info",
+    "text": "Engine two, equipment is in position."
+  }
+]

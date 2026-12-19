@@ -1,0 +1,41 @@
+{
+  "name": "overhear",
+  "version": "1.0.0",
+  "description": "Evidence-linked review of radio training recordings",
+  "scripts": {
+    "ai": "node scripts/fixtures.mjs && node scripts/live-server.mjs",
+    "benchmark": "node scripts/fixtures.mjs && node scripts/benchmark.mjs",
+    "dev": "node scripts/fixtures.mjs && vite",
+    "test": "node --test tests/*.test.mjs",
+    "build": "node scripts/fixtures.mjs && tsc && vite build",
+    "preview": "vite preview",
+    "offline": "npm run build && node scripts/offline.mjs",
+    "voices": "node scripts/fixtures.mjs --force",
+    "model": "node scripts/model.mjs",
+    "test:audio": "node scripts/fixtures.mjs && node --test tests/audio.integration.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kittu181707/Fire-Works.git"
+  },
+  "type": "module",
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.2",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "lucide-react": "^1.94.0",
+    "protobufjs": "^8.8.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sherpa-onnx-node": "^2.0.4"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "prettier": "^3.10.3",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4"
+  },
+  "private": true
+}
