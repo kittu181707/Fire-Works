@@ -1,0 +1,154 @@
+[
+  [
+    "Depot",
+    0,
+    [
+      [
+        0.5,
+        "A",
+        "Engine five to Command. Requesting a second line.",
+        "request",
+        "Engine 5"
+      ],
+      [
+        2,
+        "B",
+        "Mayday, Rescue two. Blocked at the east stairwell.",
+        "mayday",
+        "Rescue 2"
+      ],
+      [
+        8,
+        "A",
+        "Command copies Engine five. Line on the way."
+      ]
+    ],
+    0
+  ],
+  [
+    "Harbor",
+    0.002,
+    [
+      [
+        0.5,
+        "A",
+        "Ladder six to Command. Need another crew.",
+        "request",
+        "Ladder 6"
+      ],
+      [
+        3,
+        "B",
+        "Mayday, Mayday. Truck seven in the basement.",
+        "mayday",
+        "Truck 7"
+      ],
+      [
+        9,
+        "A",
+        "Truck seven, Command copies your Mayday."
+      ]
+    ],
+    1
+  ],
+  [
+    "School",
+    0,
+    [
+      [
+        1,
+        "B",
+        "Mayday, Engine nine. Air supply low.",
+        "mayday",
+        "Engine 9"
+      ],
+      [
+        1.8,
+        "A",
+        "Rescue three to Command. Send medical support.",
+        "request",
+        "Rescue 3"
+      ],
+      [
+        8,
+        "A",
+        "Copy."
+      ]
+    ],
+    null
+  ],
+  [
+    "Quarry",
+    0.004,
+    [
+      [
+        0.5,
+        "A",
+        "Engine six to Command. Requesting more water.",
+        "request",
+        "Engine 6"
+      ],
+      [
+        6,
+        "A",
+        "Engine six to Command. Requesting another line.",
+        "request",
+        "Engine 6"
+      ],
+      [
+        12,
+        "B",
+        "Command copies Engine six."
+      ]
+    ],
+    null
+  ],
+  [
+    "Station",
+    0,
+    [
+      [
+        1,
+        "A",
+        "Command, Engine two. Starting the exercise."
+      ],
+      [
+        2,
+        "B",
+        "Mayday, Ladder four. Separated from my crew.",
+        "mayday",
+        "Ladder 4"
+      ],
+      [
+        10,
+        "A",
+        "All units, Command. Move to channel three."
+      ]
+    ],
+    null
+  ],
+  [
+    "Market",
+    0.003,
+    [
+      [
+        1,
+        "B",
+        "Truck eight to Command. Requesting ventilation.",
+        "request",
+        "Truck 8"
+      ],
+      [
+        3,
+        "A",
+        "Engine three standing by."
+      ],
+      [
+        13,
+        "A",
+        "Command copies Truck eight."
+      ]
+    ],
+    0
+  ]
+]

@@ -1,3 +1,4 @@
+import { Challenge } from "./Challenge";
 import { report } from "./report";
 import { Assist, type Result } from "./Assist";
 import { Sessions, type Log, type State } from "./Sessions";
@@ -35,6 +36,7 @@ import {
 import "@fontsource-variable/inter/index.css";
 import "@fontsource/ibm-plex-mono/latin-500.css";
 import "./style.css";
+import "./challenge.css";
 import {
   choices,
   loadClips,
@@ -95,6 +97,11 @@ function App() {
   return <Studio recordings={recordings} />;
 }
 function Studio({ recordings }: { recordings: Record<Branch, Mix> }) {
+  const [challenge, setChallenge] = useState(
+    () =>
+      location.hash === "#challenge" ||
+      document.documentElement.hasAttribute("data-challenge"),
+  );
   const [interval, setIntervalSeconds] = useState(10);
   const [revision, bump] = useState(0);
   const [book, updateBook] = useState<
@@ -343,6 +350,7 @@ function Studio({ recordings }: { recordings: Record<Branch, Mix> }) {
   useEffect(() => {
     function key(e: KeyboardEvent) {
       if (
+        challenge ||
         e.target !== document.body ||
         document.querySelector("dialog[open]") ||
         importing ||
@@ -528,6 +536,21 @@ function Studio({ recordings }: { recordings: Record<Branch, Mix> }) {
     link.click();
     setTimeout(() => URL.revokeObjectURL(link.href), 1000);
   }
+  if (challenge)
+    return (
+      <Challenge
+        recordings={recordings}
+        exit={(b) => {
+          change(b);
+          setNow(0);
+          track(false);
+          setChallenge(false);
+          show("All");
+          mute({ A: true, B: true });
+          window.scrollTo(0, 0);
+        }}
+      />
+    );
   return (
     <>
       <header>
@@ -549,18 +572,19 @@ function Studio({ recordings }: { recordings: Record<Branch, Mix> }) {
             <Info />
             About this drill
           </button>
-          {location.protocol !== "file:" && !document.getElementById("voice-arrive") && (
-            <button
-              className="analyze"
-              onClick={() => {
-                stop();
-                setImport(true);
-              }}
-            >
-              <Upload />
-              Analyze audio
-            </button>
-          )}
+          {location.protocol !== "file:" &&
+            !document.getElementById("voice-arrive") && (
+              <button
+                className="analyze"
+                onClick={() => {
+                  stop();
+                  setImport(true);
+                }}
+              >
+                <Upload />
+                Analyze audio
+              </button>
+            )}
           <button
             className="export"
             aria-label="Export review"
@@ -792,6 +816,18 @@ function Studio({ recordings }: { recordings: Record<Branch, Mix> }) {
           </div>
         </section>
         <div className="reviewtools">
+          {!analysis && (
+            <button
+              onClick={() => {
+                stop();
+                setChallenge(true);
+                window.scrollTo(0, 0);
+              }}
+            >
+              <Headphones />
+              Listening challenge
+            </button>
+          )}
           <Sessions
             title={title + (analysis ? "" : " · " + choices[branch])}
             stop={stop}

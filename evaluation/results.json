@@ -1,0 +1,348 @@
+[
+  {
+    "name": "Depot",
+    "expected": 0,
+    "truth": [
+      0,
+      1
+    ],
+    "referenceProposals": [
+      0
+    ],
+    "missed": [
+      1
+    ],
+    "extra": 1,
+    "unresolved": 1,
+    "nearest": [
+      {
+        "call": "unmatched",
+        "ack": 2,
+        "correct": false
+      }
+    ],
+    "proposed": [
+      {
+        "call": 0,
+        "ack": 2,
+        "correct": true
+      }
+    ],
+    "elapsed": 9064,
+    "events": [
+      {
+        "start": 0.46,
+        "end": 3.9,
+        "text": "engine five to command requesting a second line",
+        "id": "A-0",
+        "channel": "A",
+        "kind": "request",
+        "from": "Engine 5",
+        "to": "Command",
+        "assumed": false
+      },
+      {
+        "start": 7.96,
+        "end": 10.52,
+        "text": "command copies engine five lying on the way",
+        "id": "A-1",
+        "channel": "A",
+        "kind": "ack",
+        "from": "Command",
+        "to": "Engine 5",
+        "assumed": false
+      },
+      {
+        "start": 1.96,
+        "end": 5.34,
+        "text": "mayday rescue to blocked at the east stairwell",
+        "id": "B-0",
+        "channel": "B",
+        "kind": "mayday",
+        "from": "Unknown",
+        "to": null,
+        "assumed": false
+      }
+    ]
+  },
+  {
+    "name": "Harbor",
+    "expected": 1,
+    "truth": [
+      0,
+      1
+    ],
+    "referenceProposals": [
+      1
+    ],
+    "missed": [
+      0
+    ],
+    "extra": 1,
+    "unresolved": 2,
+    "nearest": [
+      {
+        "call": 1,
+        "ack": 2,
+        "correct": true
+      }
+    ],
+    "proposed": [],
+    "elapsed": 2015,
+    "events": [
+      {
+        "start": 0.46,
+        "end": 3.46,
+        "text": "latter six to command need another crew",
+        "id": "A-0",
+        "channel": "A",
+        "kind": "request",
+        "from": "Unknown",
+        "to": "Command",
+        "assumed": false
+      },
+      {
+        "start": 8.96,
+        "end": 10.96,
+        "text": "drug seven command copies your maya",
+        "id": "A-1",
+        "channel": "A",
+        "kind": "ack",
+        "from": "Command",
+        "to": null,
+        "assumed": false
+      },
+      {
+        "start": 2.96,
+        "end": 6,
+        "text": "mayday may day truck seven in the basement",
+        "id": "B-0",
+        "channel": "B",
+        "kind": "mayday",
+        "from": "Truck 7",
+        "to": "Command",
+        "assumed": true
+      }
+    ]
+  },
+  {
+    "name": "School",
+    "expected": null,
+    "truth": [
+      0,
+      1
+    ],
+    "referenceProposals": [],
+    "missed": [],
+    "extra": 0,
+    "unresolved": 2,
+    "nearest": [
+      {
+        "call": 1,
+        "ack": 2,
+        "correct": false
+      }
+    ],
+    "proposed": [],
+    "elapsed": 1932,
+    "events": [
+      {
+        "start": 1.74,
+        "end": 4.8,
+        "text": "rescue three to command send medical support",
+        "id": "A-0",
+        "channel": "A",
+        "kind": "request",
+        "from": "Rescue 3",
+        "to": "Command",
+        "assumed": false
+      },
+      {
+        "start": 7.96,
+        "end": 8.52,
+        "text": "copy",
+        "id": "A-1",
+        "channel": "A",
+        "kind": "ack",
+        "from": "Unknown",
+        "to": null,
+        "assumed": false
+      },
+      {
+        "start": 0.96,
+        "end": 4.14,
+        "text": "may day engine nine air supply low",
+        "id": "B-0",
+        "channel": "B",
+        "kind": "mayday",
+        "from": "Engine 9",
+        "to": "Command",
+        "assumed": true
+      }
+    ]
+  },
+  {
+    "name": "Quarry",
+    "expected": null,
+    "truth": [
+      0,
+      1
+    ],
+    "referenceProposals": [],
+    "missed": [],
+    "extra": 0,
+    "unresolved": 2,
+    "nearest": [
+      {
+        "call": 1,
+        "ack": 2,
+        "correct": false
+      }
+    ],
+    "proposed": [],
+    "elapsed": 1977,
+    "events": [
+      {
+        "start": 0.46,
+        "end": 3.64,
+        "text": "engine six to command requesting more water",
+        "id": "A-0",
+        "channel": "A",
+        "kind": "request",
+        "from": "Engine 6",
+        "to": "Command",
+        "assumed": false
+      },
+      {
+        "start": 5.96,
+        "end": 8.94,
+        "text": "engine six to command requesting another line",
+        "id": "A-1",
+        "channel": "A",
+        "kind": "request",
+        "from": "Engine 6",
+        "to": "Command",
+        "assumed": false
+      },
+      {
+        "start": 11.96,
+        "end": 13.42,
+        "text": "command copies engine six",
+        "id": "B-0",
+        "channel": "B",
+        "kind": "ack",
+        "from": "Command",
+        "to": "Engine 6",
+        "assumed": false
+      }
+    ]
+  },
+  {
+    "name": "Station",
+    "expected": null,
+    "truth": [
+      1
+    ],
+    "referenceProposals": [],
+    "missed": [],
+    "extra": 0,
+    "unresolved": 1,
+    "nearest": [],
+    "proposed": [],
+    "elapsed": 2339,
+    "events": [
+      {
+        "start": 0.98,
+        "end": 4.52,
+        "text": "command engine too starting the exercise",
+        "id": "A-0",
+        "channel": "A",
+        "kind": "info",
+        "from": "Unknown",
+        "to": "Command",
+        "assumed": false
+      },
+      {
+        "start": 9.94,
+        "end": 12.7,
+        "text": "all units command move to channel three",
+        "id": "A-1",
+        "channel": "A",
+        "kind": "info",
+        "from": "Command",
+        "to": "All units",
+        "assumed": false
+      },
+      {
+        "start": 1.96,
+        "end": 5.26,
+        "text": "mayday ladder four separated from my crew",
+        "id": "B-0",
+        "channel": "B",
+        "kind": "mayday",
+        "from": "Ladder 4",
+        "to": "Command",
+        "assumed": true
+      }
+    ]
+  },
+  {
+    "name": "Market",
+    "expected": 0,
+    "truth": [
+      0
+    ],
+    "referenceProposals": [
+      0
+    ],
+    "missed": [
+      0
+    ],
+    "extra": 1,
+    "unresolved": 1,
+    "nearest": [
+      {
+        "call": "unmatched",
+        "ack": 2,
+        "correct": false
+      }
+    ],
+    "proposed": [],
+    "elapsed": 2119,
+    "events": [
+      {
+        "start": 2.96,
+        "end": 4.26,
+        "text": "engine three standing by",
+        "id": "A-0",
+        "channel": "A",
+        "kind": "info",
+        "from": "Engine 3",
+        "to": null,
+        "assumed": false
+      },
+      {
+        "start": 12.96,
+        "end": 14.2,
+        "text": "command copies drugate",
+        "id": "A-1",
+        "channel": "A",
+        "kind": "ack",
+        "from": "Command",
+        "to": null,
+        "assumed": false
+      },
+      {
+        "start": 0.96,
+        "end": 4.18,
+        "text": "truck aid to command requesting ventilation",
+        "id": "B-0",
+        "channel": "B",
+        "kind": "request",
+        "from": "Unknown",
+        "to": "Command",
+        "assumed": false
+      }
+    ]
+  }
+]

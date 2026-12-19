@@ -72,3 +72,15 @@ test("command sending a request and a unit asking for confirmation do not count 
     "uncertain",
   );
 });
+
+test("medical support is not a second unit and joined numeric IDs still work", () => {
+  assert.equal(
+    parse("Rescue three to Command send medical support").from,
+    "Rescue 3",
+  );
+  assert.equal(parse("Engine12 to Command need assistance").from, "Engine 12");
+  assert.equal(
+    parse("Truck aid to Command requesting ventilation").from,
+    "Unknown",
+  );
+});

@@ -5,7 +5,7 @@ export const numbers =
     " ",
   );
 const units =
-  /\b(engine|truck|ladder|rescue|medic|squad|battalion|tanker|ambulance|chief|tower|brush)\s*[- ]?\s*(\d+|[a-z]+)\b/gi;
+  /\b(engine|truck|ladder|rescue|medic|squad|battalion|tanker|ambulance|chief|tower|brush)(?:\s*-\s*|\s+|(?=\d))(\d+|[a-z]+)\b/gi;
 const title = (s: string) => s[0].toUpperCase() + s.slice(1).toLowerCase();
 function unitNames(text: string) {
   const ids = new Set<string>();

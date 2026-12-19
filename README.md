@@ -2,7 +2,70 @@
 
 **Every call deserves an answer.**
 
-A crew reviewing a radio exercise can hear a reply and still miss who it was for. Overhear lines up two recordings, finds requests and Maydays, and lets an instructor listen before confirming a response.
+[Try the interactive drill](https://overhear-radio.vercel.app/) · [Watch the 39-second walkthrough](https://overhear-radio.vercel.app/walkthrough.mp4) · [Explore the Nexus debrief](https://overhear-radio.vercel.app/debrief.html) · [View the benchmark](evaluation/README.md)
+
+[![Overhear listening challenge showing two synchronized radio channels](docs/challenge.png)](https://overhear-radio.vercel.app/)
+
+**Can you tell who got the reply?** Play the 25-second drill with headphones, or read the transcript. Pick an answer, then replay the two clips side by side. Try another reply to see how one word changes the review.
+
+The public demo uses a fictional, annotated exercise with synthetic voices. No installation or microphone access is needed. The walkthrough uses the drill audio without narration. The [full local workspace](#run-the-full-workspace) adds speech recognition, microphone input and optional Nexus Auto review. **Training use only.**
+
+## The problem
+
+After a drill, an instructor may have to align two recordings, locate a Mayday, search the other channel for a reply and explain to the crew why a nearby “Copy” did or did not belong to that call. A transcript search finds the word. The instructor still needs the exchange.
+
+## How Overhear helps
+
+- **Listen across channels.** Both tracks share a clock. Isolate a channel, replay a clip or hear the traffic around it.
+- **Check each proposed match.** Compare sender, recipient, subject and timing. An ambiguous acknowledgment stays unresolved. The instructor confirms or rejects a link.
+- **Reconstruct the exercise.** Rewind the unit board, correct misheard words and export a report with playable evidence.
+
+<details>
+<summary>Reveal the answer to the first drill</summary>
+
+At 00:05, Engine 3 requests a line. At 00:11, Truck 4 calls a Mayday. At 00:16, Command names Engine 3 and promises the line. Pairing the reply with the most recent call would assign it to Truck 4. Overhear proposes the earlier request and leaves the Mayday open.
+
+[Listen to all nine clips in the exported report](https://overhear-radio.vercel.app/debrief.html). This example came from local speech recognition and one real Nexus Auto review. The model's draft is unverified. A silence warning cannot establish that audio was lost or that a call went unheard.
+
+</details>
+
+## What the tests showed
+
+We rendered six more fictional exercises with two synthetic voices. They include overlapping channels, noise, repeated requests, a late reply and an absent reply. Three replies have a unique correct target.
+
+| Method using the same recognized speech | Correct links | Incorrect links | Valid links missed |
+| --- | ---: | ---: | ---: |
+| Nearest preceding call | 1 | 4 | 2 |
+| Overhear | 1 | 0 | 2 |
+
+This strict score requires the correct caller as well as the correct clip. One baseline error picked the right clip but lacked the unit name. Overhear detected all ten calls by time, type and channel, identified seven senders correctly and left nine calls without a proposed reply. With the reference words it linked all three explicit replies correctly. Misheard identifiers remain the main limitation in this small sample.
+
+[Read the scoring method and human study protocol](evaluation/README.md) · [Inspect the transcripts](evaluation/results.json) · [Original four variations](benchmark.json)
+
+There are no human timing results or field accuracy estimates yet.
+
+## How I used Fireworks Nexus
+
+**During development**, I used Codex CLI through Nexus Auto to help refine [reply matching](src/review.ts). An early suggestion could incorrectly remove a call from consideration. If the same unit called again, a repeated acknowledgment could then appear to belong uniquely to the newer request. The [regression test](tests/review.test.mjs) checks that the newer call stays uncertain until someone reviews the evidence.
+
+Nexus Auto also helped draft the priority summary, time-aware unit board and changing-report checks. I adapted the rules for spoken identifiers and tested replay cutoffs. Other implementation, documentation and tests were assisted by Codex.
+
+**During review**, a local instructor can opt into one Nexus Auto CLI turn. The app supplies transcript events and allowed reply candidates, checks the returned clip IDs and displays the draft alongside playback buttons. Editing a decision clears stale suggestions. The local rules and recordings remain available if the model fails.
+
+## Architecture
+
+```mermaid
+flowchart LR
+  A[Annotated drill] --> C[Timed transmissions]
+  B[Files or microphone] --> Z[Local Zipformer]
+  Z --> C
+  C --> D[Candidate matching]
+  D --> E[Instructor review]
+  D -. Optional transcript .-> N[Nexus Auto via Codex CLI]
+  N --> V[Validate evidence IDs]
+  V --> E
+  E --> F[Playable report and local snapshots]
+```
 
 ## Run the full workspace
 
@@ -24,7 +87,7 @@ For a portable drill, run `npm run offline` and open dist/Overhear.html directly
 
 1. Press **Jump to Mayday**. Truck 4 calls on B. Command replies to Engine 3 on A. Listen to the clips and see why Truck 4 stays open.
 2. Choose **Truck 4**. Verify the proposed reply, confirm it, then undo the decision. **Unclear** plays a bare “Copy” that leaves both calls unresolved.
-3. Turn on **Follow playhead** and rewind. Findings and the unit board use completed transmissions through that instant. The full transmission list remains available for navigation.
+3. Turn on **Follow playhead** and rewind. Findings and the unit board use completed transmissions through that instant. The transmission list follows the same cutoff.
 4. Expand **Unit board** and enter a comma-separated exercise roster such as Truck 4, Engine 3, Medic 6. Replay each last transmission. Only a short set of explicit phrases such as “Truck four has PAR” is flagged for review. Missing audio or a reported PAR cannot establish crew status.
 5. Select **Export review** to download Markdown with channel and time links, transcript changes, calls, possible PAR clips and coverage warnings. Confirmed reply gaps run from call end to reply start. Export before sharing with the crew. Use Sessions → Save snapshot to keep the current review locally.
 
@@ -43,8 +106,6 @@ Training and recorded exercise review only. This prototype cannot determine who 
 - `npm test` covers matching, extraction, summary timing and roster evidence.
 - `npm run test:audio` exercises silence and all three replies through the native recognizer after model setup.
 - `npm run build` type-checks and builds the app. `npm run voices` refreshes the synthetic clips.
-
-Codex CLI through Fireworks Nexus Auto helped draft the matcher, refine repeated-reply handling, calculate debrief priorities and confirmed reply gaps, and build the time-aware unit board. We adapted the unit board to match spoken numbers with numeric unit labels. Other implementation and tests were also AI-assisted through Codex. Model routing was used during development. Nexus Auto also drafted the conflict and review-interval rules. We adapted them for unit prefixes and added evidence, cutoff and topic tests. Runtime review starts with local speech recognition and deterministic TypeScript rules. Optional third-party review is separately controlled.
 
 The interface uses React, TypeScript, Vite, Lucide, Inter and IBM Plex Mono. The standalone file includes dependency notices. Local model weights, generated voices and private account evidence are excluded from the source archive.
 
@@ -74,8 +135,8 @@ The optional **node tests/live-nexus.cjs --one-synthetic-review** browser check 
 
 Run `npm run benchmark` after model setup. The script synthesizes four variations from the same drill clips, decodes both channels, and writes benchmark.json. On Windows ARM64, the two addressed replies went to their intended callers. The bare reply and dropout produced no suggestions. The nearest-call baseline chose Truck 4 incorrectly for Engine 3 and the bare reply. The same Mayday was detected in all four runs. Median batch duration was 5.606 seconds and the slowest was 12.738 seconds for 25 seconds of two-channel audio, with channels decoded sequentially. These are synthetic regression checks, not field accuracy or streaming latency.
 
-For the optional end-to-end check, install Playwright locally without changing the lockfile (`npm install --no-save --package-lock=false playwright`), ensure Edge is installed, run `npm run offline`, then `node tests/browser.cjs`. It uses an isolated browser, simulated microphone audio, and simulated CLI responses. It checks the portable file, playback cutoff, import, editing, persistence, alignment and two-stage review. The microphone figure measures time since clicking record, including startup.
+For the optional end-to-end check, install Playwright locally without changing the lockfile (`npm install --no-save --package-lock=false playwright`), ensure Edge is installed, run `npm run offline`, then `node tests/browser.cjs`. It uses an isolated browser, simulated microphone audio, and simulated CLI responses. It checks the portable file, playback cutoff, import, editing, persistence, alignment and simulated draft review. The microphone figure measures time since clicking record, including startup.
 
 ## Distribution
 
-The offline HTML can be served as index.html on a static host. Only the synthetic drill is included there. Run the full workspace locally for transcription and recording. Do not expose the development server or private evidence publicly. For the buildathon, use your own human narration and keep account screenshots separate from the public repository.
+Open the local Listening challenge button or add #challenge to the URL. The published Vercel build starts with the challenge. The offline HTML can be served as index.html on a static host. Only the synthetic drill is included there. Run the full workspace locally for transcription and recording. Do not expose the development server or private evidence publicly. For the buildathon, use your own human narration and keep account screenshots separate from the public repository.
